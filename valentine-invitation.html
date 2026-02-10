@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, My Little Babii Lea ❤️</title>
+    <style>
+        body {
+    background: linear-gradient(to bottom, #ff69b4, #ffc0cb); /* Pink gradient */
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    text-align: center;
+    overflow: hidden; /* Hide overflow for animations */
+}
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+h1, h2 {
+    color: #ff1493; /* Deep pink */
+    animation: pulse 2s infinite; /* Heartbeat effect */
+}
+p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+button {
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s; /* Smooth size changes */
+    margin: 10px;
+}
+#yes-button {
+    background: #32cd32; /* Green for Yes */
+}
+#yes-button:hover {
+    background: #228b22;
+}
+#no-button {
+    background: #ff4500; /* Orange-red for No */
+}
+#no-button:hover {
+    background: #dc143c;
+}
+/* Size classes for No button shrinking */
+.small {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+.smaller {
+    padding: 5px 10px;
+    font-size: 10px;
+}
+.tiny {
+    padding: 2px 5px;
+    font-size: 6px;
+    cursor: not-allowed; /* Make it look unclickable */
+}
+/* Size classes for Yes button growing */
+.large {
+    padding: 20px 40px;
+    font-size: 22px;
+}
+.larger {
+    padding: 25px 50px;
+    font-size: 26px;
+}
+.huge {
+    padding: 30px 60px;
+    font-size: 30px;
+}
+.cute-image {
+    width: 300px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 10px;
+}
+/* Floating hearts animation (inspired by romantic templates) */
+@keyframes float {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+/* Add hearts */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="50" height="50"><path d="M50 85 L90 45 C90 30 80 20 70 20 C60 20 55 30 50 40 C45 30 40 20 30 20 C20 20 10 30 10 45 L50 85" fill="red"/></svg>') repeat;
+    animation: float 10s linear infinite;
+    opacity: 0.2;
+}
+    </style>
+</head>
+<body>
+    <audio id="background-music" autoplay loop volume="0.3">
+        <source src="https://www.dropbox.com/s/hz7wlfj115mvwwf/0465.%20Spring%20-%20AShamaluevMusic.mp3?dl=1" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="container">
+        <h1>Happy Valentine's Day, My Little Bibii Lea! 💕</h1>
+        <p>Vợ yêu ơi, anh luôn cảm thấy mình thật may mắn và hạnh phúc khi có em đồng hành cùng anh. Em là mặt trời lung linh và lộng lẫy nhất của anh và anh muốn cho em những điều hạnh phúc nhất.</p>
+        <p>Will you be my Valentine? 🌹</p>
+        <button id="yes-button">Yes! ❤️</button>
+        <button id="no-button">No 😔</button>
+        <div id="no-message" style="display: none; color: red; margin-top: 10px;">Thôi được rồi, bấm thiế thui, giờ vợ bấm YES điii không anh khóc ToT </div>
+        <div id="surprise" style="display: none;">
+            <h2>Yay! Cục cưng đâyyy ùiiii ❤️</h2>
+            <p>Anh sẽ đón cục cưng vào lúc 6h tối thứ 6 ngày 13/2. Cục cưng chỉ cần ăn mặc đẹp và chuẩn bị 1 chiếc bụng đói hoy còn lại để chồng lo 😍</p>
+            <img src="https://pbs.twimg.com/media/GI0F6dHW8AA6cCY?format=jpg&name=360x360" alt="Cute puppy with roses" class="cute-image">
+        </div>
+    </div>
+    <script>
+     var noClickCount = 0;
+var maxNoClicks = 3;
+var noButtonTexts = [
+    "No 😔", // Initial text
+    "Em chắc chứ?", // After 1st click
+    "Tại sao?", // After 2nd click
+    "Em thực sự định từ chối anh ư?" // After 3rd click
+];
+document.getElementById('yes-button').addEventListener('click', function() {
+    revealSurprise();
+});
+document.getElementById('no-button').addEventListener('click', function() {
+    if (noClickCount < maxNoClicks) {
+        noClickCount++;
+        updateButtonSizes();
+        if (noClickCount === maxNoClicks) {
+            document.getElementById('no-message').style.display = 'block';
+        }
+    }
+    // After max, No does nothing more
+});
+function updateButtonSizes() {
+    var noButton = document.getElementById('no-button');
+    var yesButton = document.getElementById('yes-button');
+    // Change No button text based on click count
+    if (noClickCount > 0 && noClickCount <= noButtonTexts.length) {
+        noButton.textContent = noButtonTexts[noClickCount];
+    }
+    // Shrink No and grow Yes
+    if (noClickCount === 1) {
+        noButton.classList.add('small');
+        yesButton.classList.add('large');
+    } else if (noClickCount === 2) {
+        noButton.classList.add('smaller');
+        yesButton.classList.add('larger');
+    } else if (noClickCount === 3) {
+        noButton.classList.add('tiny');
+        yesButton.classList.add('huge');
+    }
+}
+function revealSurprise() {
+    var surprise = document.getElementById('surprise');
+    surprise.style.display = 'block';
+    surprise.style.opacity = 0;
+    surprise.style.transition = 'opacity 1s';
+    setTimeout(function() {
+        surprise.style.opacity = 1;
+    }, 100);
+    // Thêm confetti effect
+    confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#ff69b4', '#ff1493', '#ffc0cb']  // Màu hồng Valentine's
+    });
+    // Hide buttons after Yes
+    document.getElementById('yes-button').style.display = 'none';
+    document.getElementById('no-button').style.display = 'none';
+    document.getElementById('no-message').style.display = 'none';
+}
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
